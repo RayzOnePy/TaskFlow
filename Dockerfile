@@ -18,20 +18,6 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www
 
-COPY composer.json composer.lock* ./
-
-# Копируем проект с правами www-data
-COPY --chown=www-data:www-data . /var/www
-
-RUN composer install --no-dev --optimize-autoloader
-
-RUN npm install
-
-RUN npm run build
-
 EXPOSE 9000
-
-# Запускаем от имени www-data
-USER www-data
 
 CMD ["php-fpm"]
